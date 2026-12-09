@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge RAG</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Knowledge RAG</h1>
+      <p>Search your sources and verify claims against the original evidence.</p>
+    </header>
+    <label for="key">Access key</label>
+    <input id="key" type="password" maxlength="64" autocomplete="off" spellcheck="false">
+    <details id="local-import" hidden>
+      <summary>Import notes</summary>
+      <label for="notes">Markdown or text files</label>
+      <input id="notes" type="file" accept=".md,.txt" multiple>
+      <div class="actions">
+        <button id="import-button" type="button">Import selected files</button>
+      </div>
+      <p id="import-message" role="status">Imported notes stay in memory until you stop the server.</p>
+    </details>
+    <form id="query">
+      <label for="text" id="query-label">Search terms</label>
+      <textarea id="text" maxlength="600" rows="4" spellcheck="true" required></textarea>
+      <div class="actions">
+        <button type="submit" value="search">Search</button>
+        <button type="submit" value="ask">Ask</button>
+        <button type="submit" value="verify_claims">Verify claims</button>
+      </div>
+    </form>
+    <p id="message" role="status"></p>
+    <section aria-label="Results" id="results"></section>
+    <details id="hosted-controls" hidden>
+      <summary>Owner controls</summary>
+      <div class="actions" id="controls">
+        <button type="button" data-action="status">Refresh status</button>
+        <button type="button" data-action="sync" data-source="notion">Sync Notion</button>
+        <button type="button" data-action="evaluate">Run evaluation</button>
+        <button type="button" data-action="rollback">Roll back retrieval settings</button>
+      </div>
+      <p id="admin-message" role="status"></p>
+      <pre id="admin-result"></pre>
+    </details>
+  </main>
+</body>
+</html>

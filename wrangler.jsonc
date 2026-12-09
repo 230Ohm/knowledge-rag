@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "knowledge-rag",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "knowledge-rag",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "ai": { "binding": "AI" },
+  "workflows": [
+    { "name": "knowledge-rag-jobs", "binding": "JOBS", "class_name": "KnowledgeJobs" }
+  ],
+  "vars": {
+    "SYNTHETIC_SOURCE": "false",
+    "ENABLE_ASK": "false",
+    "FREE_ACCOUNT_CONFIRMED": "false",
+    "ENABLE_AUTO_PROMOTION": "false"
+  }
+}

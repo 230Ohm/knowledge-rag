@@ -1,0 +1,3 @@
+# Local synthetic staging only. Generate distinct random keys.
+OWNER_KEY=
+AGENT_KEY=
